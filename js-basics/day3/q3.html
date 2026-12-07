@@ -4,19 +4,20 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Q3</title>
+        <script src="./q3.js" defer></script>
     </head>
     <body>
-        <h2>아메리카노 4,500원</h2>
-        <button id="minus" type="button">-</button>
-        <span id="qty">0</span>
-        <button id="plus" type="button">+</button>
-        <p>합계: <strong id="total">0원</strong></p>
-
-        <textarea
-            id="request"
-            maxlength="30"
-            rows="2"
-            placeholder="요청사항"></textarea>
-        <span id="req-len">0/30</span>
+        <form id="order-form">
+            <input name="customer" required placeholder="이름" />
+            <select name="menu">
+                <option>아메리카노</option>
+                <option>카페라떼</option>
+                <option>녹차라떼</option>
+            </select>
+            <input name="qty" type="number" min="1" value="1" />
+            <button type="submit">주문</button>
+        </form>
+        <p id="order-msg"></p>
+        <ul id="order-list"></ul>
     </body>
 </html>
